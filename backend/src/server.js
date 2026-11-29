@@ -8,7 +8,7 @@ const PORTA = 3000;
 
 app.use(cors());
 app.use(express.json());
-app.use('/api', rotasUsuarios);
+app.use('/api/usuarios', rotasUsuarios);
 app.use('/api/favoritos', rotasFavoritos);
 
 app.listen(PORTA, () => {

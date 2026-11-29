@@ -40,10 +40,10 @@
             <form id="login-form" class="login-form">
 
                 <input
-                    type="text"
+                    type="email"
                     id="login-user"
                     class="login-input"
-                    placeholder="login"
+                    placeholder="e-mail"
                     autocomplete="username"
                     required
                 >
@@ -362,6 +362,60 @@
 </div>
 
     </section>
+
+    <section id="screen-register" class="screen">
+
+    <div class="login-card">
+
+        <h1 class="login-title">CRIAR CONTA</h1>
+
+        <form id="register-form" class="login-form">
+
+            <input
+                type="text"
+                id="register-user"
+                class="login-input"
+                placeholder="nome de usuário"
+                required
+            >
+
+            <input
+                type="email"
+                id="register-email"
+                class="login-input"
+                placeholder="e-mail"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-pass"
+                class="login-input"
+                placeholder="senha"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-confirm-pass"
+                class="login-input"
+                placeholder="confirmar senha"
+                required
+            >
+
+            <button type="submit" class="login-submit-btn">
+                CADASTRAR
+            </button>
+
+            <button type="button" id="btn-back-login" class="link-btn">
+                VOLTAR AO LOGIN
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
 
     <script type="module" src="./scripts/main.js"></script>
 

@@ -12,17 +12,31 @@ import {
     renderFavorites
 } from './render.pokemon.js';
 
+import { registerUser, loginUser } from './connection.backend.usuarios.js';
+import { addFavorite, getFavorites, removeFavorite } from './connection.backend.favoritos.js';
 console.log('main.js carregado');
 
 const telaLogin = document.getElementById('screen-login');
 const telaPokedex = document.getElementById('screen-pokedex');
 const botaoConvidado = document.getElementById('btn-guest');
+const telaCadastro = document.getElementById('screen-register');
+const botaoCriarConta = document.getElementById('btn-create-account');
+const botaoVoltarLogin = document.getElementById('btn-back-login');
+const formCadastro = document.getElementById('register-form');
+const inputNome = document.getElementById('register-user');
+const inputEmail = document.getElementById('register-email');
+const inputSenha = document.getElementById('register-pass');
+const inputConfirmarSenha = document.getElementById('register-confirm-pass');
+const formLogin = document.getElementById('login-form');
+const inputLoginEmail = document.getElementById('login-user');
+const inputLoginSenha = document.getElementById('login-pass');
 
-function openPokedex() {
+async function openPokedex() {
     telaLogin.classList.remove('active');
     telaPokedex.classList.add('active');
 
-    loadPokemon(state.currentPokemonId);
+    await loadPokemon(state.currentPokemonId);
+    await loadFavorites();
 }
 
 botaoConvidado.addEventListener('click', openPokedex);
@@ -121,8 +135,20 @@ btnShowFavorites.addEventListener('click', () => {
 
 const btnAddFavorite = elementsPokemon.elAddFavorite
 
+async function loadFavorites() {
 
-function toggleFavorite() {
+    const rows = await getFavorites(state.user.id);
+    const details = await Promise.all(
+        rows.map(row =>getPokemons(row.pokemon_id))
+    )
+
+    state.favorites = details;
+    renderFavorites(state.favorites);
+    updateFavoriteButton();
+    
+}
+
+async function toggleFavorite() {
     const pokemon = state.currentPokemonData;
 
     if (!pokemon) return;
@@ -130,15 +156,19 @@ function toggleFavorite() {
     const favoriteIndex = state.favorites.findIndex(
         favorite => favorite.id === pokemon.id
     );
+    try{
+        if (favoriteIndex === -1) {
+            await addFavorite(state.user.id, pokemon.id);
+        } else {
+            await removeFavorite(state.user.id, pokemon.id);
+        }
+    } catch (err){
+        console.error('Erro ao atualizar favorito:', err);
+        return;
 
-    if (favoriteIndex === -1) {
-        state.favorites.push(pokemon);
-    } else {
-        state.favorites.splice(favoriteIndex, 1);
     }
 
-    updateFavoriteButton();
-    renderFavorites(state.favorites);
+    await loadFavorites();
 }
 
 
@@ -155,7 +185,12 @@ function updateFavoriteButton() {
     btnAddFavorite.textContent = isFavorite ? '★' : '☆';
 }
 
-btnAddFavorite.addEventListener('click', toggleFavorite);
+btnAddFavorite.addEventListener('click', (event) => {
+    event.preventDefault();
+    console.log('Clique na estrela detectado!');
+    toggleFavorite();
+});
+
 async function openFavoriteDetails(event) {
     const card = event.target.closest('.favorite-card');
 
@@ -187,7 +222,7 @@ elementsModal.elCloseModal.addEventListener('click', () => {
     elementsModal.elPokemonModal.classList.remove('active');
 });
 
-function removeFavoriteFromModal() {
+async function removeFavoriteFromModal() {
     const pokemon = state.currentModalPokemon;
 
     if (!pokemon) return;
@@ -198,8 +233,8 @@ function removeFavoriteFromModal() {
 
     if (favoriteIndex === -1) return;
 
-    state.favorites.splice(favoriteIndex, 1);
-
+    await removeFavorite(state.user.id, pokemon.id);
+    loadFavorites();
     renderFavorites(state.favorites);
     updateFavoriteButton();
 
@@ -227,3 +262,63 @@ elementsModal.elRemoveFavorite.addEventListener(
     'click',
     removeFavoriteFromModal
 );
+
+botaoCriarConta.addEventListener('click', () => {
+    telaLogin.classList.remove('active');
+    telaCadastro.classList.add('active');
+});
+botaoVoltarLogin.addEventListener('click', () => {
+    telaCadastro.classList.remove('active');
+    telaLogin.classList.add('active');
+});
+formCadastro.addEventListener('submit', async (event) =>{
+    event.preventDefault();
+    const nome = inputNome.value;
+    const email = inputEmail.value;
+    const senha = inputSenha.value;
+    const senhaConfirm = inputConfirmarSenha.value;
+
+    if(senha !== senhaConfirm){
+        alert('As senhas nao coincidem!');
+        return;
+    }
+
+    try {
+            console.log('Eviando:', nome, email)
+            const resposta = await registerUser(nome, email, senha);
+            console.log(resposta);
+
+            alert(resposta.mensagem);
+            formCadastro.reset();
+        } catch (erro) {
+            console.error(erro)
+            alert(erro.message);
+    }
+
+
+});
+
+formLogin.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const email = inputLoginEmail.value;
+    const senha = inputLoginSenha.value;
+    try {
+            const resposta = await loginUser(email, senha);
+            state.user = resposta.usuario;
+
+            console.log(resposta.usuario);
+
+            telaLogin.classList.remove('active');
+            telaPokedex.classList.add('active');
+
+            await loadPokemon(state.currentPokemonId);
+            await loadFavorites();
+
+            
+
+    } catch (erro) {
+        alert(erro.message);
+    }
+
+});

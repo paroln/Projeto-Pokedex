@@ -4,5 +4,6 @@ export const state = {
     currentEvolutionIndex: 0,
     currentModalPokemon: null,
     favorites: [],
-    evolutionChain: []
+    evolutionChain: [],
+    user: null
 }
