@@ -1,6 +1,6 @@
 
 import { state } from './state.js';
-import { getPokemons, getEvolutionChain, getPokemonBiography } from './service.pokemon.js';
+import { getPokemons, getEvolutionChain, getPokemonBiography, getPokemonList} from './service.pokemon.js';
 import {
     renderPokeHeader,
     renderPokemonDetails,
@@ -9,12 +9,18 @@ import {
     elementsPokemon,
     elementsModal,
     renderPokemonModal,
-    renderFavorites
+    renderFavorites,
+    renderPokemonList
 } from './render.pokemon.js';
 
 import { registerUser, loginUser } from './connection.backend.usuarios.js';
 import { addFavorite, getFavorites, removeFavorite } from './connection.backend.favoritos.js';
 console.log('main.js carregado');
+
+const POKEMON_PER_PAGE = 20;
+const TOTAL_POKEMON = 1025;
+let currentPage = 1;
+
 
 const telaLogin = document.getElementById('screen-login');
 const telaPokedex = document.getElementById('screen-pokedex');
@@ -30,14 +36,40 @@ const inputConfirmarSenha = document.getElementById('register-confirm-pass');
 const formLogin = document.getElementById('login-form');
 const inputLoginEmail = document.getElementById('login-user');
 const inputLoginSenha = document.getElementById('login-pass');
+const btnLogout = document.getElementById('btn-logout');
+const btnPreviousPage = document.getElementById('btn-previous-page');
+const btnNextPage = document.getElementById('btn-next-page');
+const elCurrentPage = document.getElementById('current-page');
+
+const usuarioSalvo = localStorage.getItem('usuario');
+if (usuarioSalvo) {
+
+    state.user = JSON.parse(usuarioSalvo);
+}
 
 async function openPokedex() {
     telaLogin.classList.remove('active');
     telaPokedex.classList.add('active');
 
     await loadPokemon(state.currentPokemonId);
-    await loadFavorites();
+    if (state.user) {
+        await loadFavorites();
+    } else {
+        state.favorites = [];
+        renderFavorites(state.favorites);
+    }
 }
+
+function logout() {
+    localStorage.removeItem('usuario');
+    state.user = null;
+    state.favorites = [];
+    renderFavorites(state.favorites);
+
+    telaPokedex.classList.remove('active');
+    telaLogin.classList.add('active');
+}
+btnLogout.addEventListener('click', logout);
 
 botaoConvidado.addEventListener('click', openPokedex);
 
@@ -149,6 +181,10 @@ async function loadFavorites() {
 }
 
 async function toggleFavorite() {
+    if (!state.user) {
+    alert('Faça login ou crie uma conta para favoritar Pokémon!');
+    return;
+}
     const pokemon = state.currentPokemonData;
 
     if (!pokemon) return;
@@ -306,6 +342,7 @@ formLogin.addEventListener('submit', async (event) => {
     try {
             const resposta = await loginUser(email, senha);
             state.user = resposta.usuario;
+            localStorage.setItem('usuario', JSON.stringify(state.user));
 
             console.log(resposta.usuario);
 
@@ -321,4 +358,51 @@ formLogin.addEventListener('submit', async (event) => {
         alert(erro.message);
     }
 
+});
+
+if (state.user) {
+    openPokedex();
+}
+function calculateOffset(page) {
+    return (page - 1) * POKEMON_PER_PAGE;
+}
+async function loadPokemonList() {
+    elementsPokemon.elPokemonList.textContent = 'Carregando Pokémon...';
+
+    try {
+        const offset = calculateOffset(currentPage);
+
+        const data = await getPokemonList(POKEMON_PER_PAGE, offset);
+
+        renderPokemonList(data.results);
+
+        elCurrentPage.textContent = currentPage;
+
+        btnPreviousPage.disabled = currentPage === 1;
+        btnNextPage.disabled = currentPage === Math.ceil(TOTAL_POKEMON / POKEMON_PER_PAGE);
+
+    } catch (error) {
+        console.error('Erro ao carregar lista:', error);
+        elementsPokemon.elPokemonList.textContent = 'Não foi possível carregar os Pokémon. Tente novamente.';
+    }
+}
+btnNextPage.addEventListener('click', () => {
+    currentPage++;
+    loadPokemonList();
+});
+
+btnPreviousPage.addEventListener('click', () => {
+    currentPage--;
+    loadPokemonList();
+});
+
+loadPokemonList();
+elementsPokemon.elPokemonList.addEventListener('click', (event) => {
+    const card = event.target.closest('.pokemon-list-card');
+
+    if (!card) return;
+
+    const pokemonId = Number(card.dataset.pokemonId);
+
+    loadPokemon(pokemonId);
 });

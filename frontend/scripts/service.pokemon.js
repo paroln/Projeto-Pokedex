@@ -1,4 +1,4 @@
-import { fetchPokemon } from "./api.pokemon.js";
+import { fetchPokemon , fetchPokemonList} from "./api.pokemon.js";
 import { fetchPokemonSpecies } from "./api.pokemon.species.js";
 
 export async function getPokemons(pokemon){
@@ -72,4 +72,14 @@ export async function getPokemonBiography(pokemon) {
     );
 
     return description?.flavor_text || 'Biografia não disponível.';
+}
+
+
+export async function getPokemonList(limit, offset) {
+
+    const data = await fetchPokemonList(limit, offset);
+
+    return data;
+
+
 }

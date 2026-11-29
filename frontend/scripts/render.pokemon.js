@@ -19,7 +19,8 @@ export const elementsPokemon = {
     elFavoritesList: document.getElementById('favorites-list'),
     elFavoritesCount: document.getElementById('favorites-count'),
     elFavoritesEmpty: document.getElementById('favorites-empty'),
-    elAddFavorite: document.getElementById('btn-add-favorite')
+    elAddFavorite: document.getElementById('btn-add-favorite'),
+    elPokemonList: document.getElementById('pokemon-list'),
 };
 
 const statElements = {
@@ -175,4 +176,35 @@ export function renderPokemonModal(pokemon, biography) {
 
     elementsModal.elBiography.textContent = biography;
     elementsModal.elPokemonModal.classList.add('active');
+}
+export function renderPokemonList(pokemons) {
+    const elPokemonList = elementsPokemon.elPokemonList;
+
+    elPokemonList.replaceChildren();
+
+    pokemons.forEach(pokemon => {
+        const card = document.createElement('div');
+        const image = document.createElement('img');
+        const number = document.createElement('span');
+        const name = document.createElement('h3');
+
+        card.classList.add('pokemon-list-card');
+        image.classList.add('pokemon-list-image');
+        number.classList.add('pokemon-list-number');
+        name.classList.add('pokemon-list-name');
+
+        const pokemonId = pokemon.url.split('/').filter(Boolean).pop();
+
+        image.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemonId}.png`;
+        image.alt = pokemon.name;
+
+        number.textContent = `#${String(pokemonId).padStart(3, '0')}`;
+        name.textContent = pokemon.name.toUpperCase();
+
+        card.dataset.pokemonId = pokemonId;
+
+        card.append(image, number, name);
+
+        elPokemonList.appendChild(card);
+    });
 }

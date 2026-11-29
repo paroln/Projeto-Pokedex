@@ -13,3 +13,16 @@ export async function fetchPokemon(pokemon) {
 
     
 }
+export async function fetchPokemonList(limit, offset) {
+
+    const response = await fetch (`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
+
+    if(!response.ok){
+        return null;
+    }
+
+    const data = await response.json();
+
+    return data;
+
+}
