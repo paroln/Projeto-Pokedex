@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pokédex</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+
+<body>
+
+    <section id="screen-login" class="screen active">
+
+        <div class="login-card">
+
+            <img
+                src="./assets/blastoise.png"
+                alt="Blastoise"
+                class="login-mascot"
+            >
+
+            <h1 class="login-title">
+                SEJA BEM VINDO,
+                <br>
+                TREINADOR!
+            </h1>
+
+            <form id="login-form" class="login-form">
+
+                <input
+                    type="email"
+                    id="login-user"
+                    class="login-input"
+                    placeholder="e-mail"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="login-pass"
+                    class="login-input"
+                    placeholder="senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="btn-login-advance"
+                    class="login-submit-btn"
+                >
+                    avançar
+                </button>
+
+                <button
+                    type="button"
+                    id="btn-guest"
+                    class="link-btn guest-btn"
+                >
+                    entrar como convidado
+                </button>
+
+            </form>
+
+            <button
+                type="button"
+                id="btn-create-account"
+                class="link-btn create-account-btn"
+            >
+                criar conta
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="screen-pokedex" class="screen">
+
+        <header class="pokedex-header">
+            <h1>POKÉDEX</h1>
+        </header>
+
+        <nav class="pokedex-navigation">
+
+            <button
+                type="button"
+                id="btn-show-pokedex"
+                class="nav-btn active"
+            >
+                POKÉDEX
+            </button>
+
+            <button
+                type="button"
+                id="btn-show-favorites"
+                class="nav-btn"
+            >
+                FAVORITOS
+            </button>
+
+        </nav>
+
+            <button id="btn-logout">Sair</button>
+
+        <main class="pokedex-content">
+
+            <section id="pokedex-view" class="tab-view active">
+
+                <section class="pokemon-search">
+
+                    <input
+                        type="text"
+                        id="pokemon-search-input"
+                        placeholder="Nome ou número do Pokémon"
+                    >
+
+                    <button
+                        type="button"
+                        id="btn-search-pokemon"
+                    >
+                        PESQUISAR
+                    </button>
+
+                </section>
+                    <section class="pokemon-list-section">
+
+                        <h2>TODOS OS POKÉMON</h2>
+
+                        <div id="pokemon-list" class="pokemon-list"></div>
+                        
+                        <div class="pokemon-pagination">
+                            <button id="btn-previous-page">ANTERIOR</button>
+                            <span id="current-page">1</span>
+                            <button id="btn-next-page">PRÓXIMA</button>
+                        </div>
+
+                    </section>
+                <section class="pokemon-card">
+
+                    <div class="pokemon-header">
+
+                        <span id="pokemon-number">Nº 001</span>
+
+                        <h2 id="pokemon-name">BULBASAUR</h2>
+                        
+                        <button type="button" id="btn-add-favorite" class="favorite-star">
+                            ☆
+                        </button>
+
+                    </div>
+
+                    <div class="pokemon-image-container">
+
+                        <img
+                            src=""
+                            alt="Imagem do Pokémon"
+                            id="pokemon-image"
+                        >
+
+                    </div>
+
+                    <div
+                        class="pokemon-types"
+                        id="pokemon-types"
+                    >
+                    </div>
+
+                    <section class="pokemon-info">
+
+                        <h3>INFORMAÇÕES GERAIS</h3>
+
+                        <div class="pokemon-info-grid">
+
+                            <div class="info-item">
+                                <span>Altura</span>
+                                <strong id="pokemon-height">-</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>Peso</span>
+                                <strong id="pokemon-weight">-</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="pokemon-abilities">
+
+                            <h4>HABILIDADES</h4>
+
+                            <ul id="pokemon-abilities">
+                            </ul>
+
+                        </div>
+
+                    </section>
+
+                    <section class="pokemon-stats">
+
+                        <h3>ATRIBUTOS-BASE</h3>
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Atributo</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="pokemon-stats-list">
+
+                                <tr>
+                                    <td>Pontos de vida</td>
+                                    <td id="stat-hp">-</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Ataque</td>
+                                    <td id="stat-attack">-</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Defesa</td>
+                                    <td id="stat-defense">-</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Ataque especial</td>
+                                    <td id="stat-special-attack">-</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Defesa especial</td>
+                                    <td id="stat-special-defense">-</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Velocidade</td>
+                                    <td id="stat-speed">-</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </section>
+
+                    <section class="pokemon-evolutions">
+
+                        <h3>LINHA EVOLUTIVA</h3>
+
+                        <div class="evolution-container">
+
+                            <button
+                                type="button"
+                                id="btn-previous-evolution"
+                                class="evolution-arrow"
+                            >
+                                ←
+                            </button>
+
+                            <div id="pokemon-evolution-list"></div>
+
+                            <button
+                                type="button"
+                                id="btn-next-evolution"
+                                class="evolution-arrow"
+                            >
+                                →
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+            </section>
+
+            <section id="favorites-view" class="tab-view">
+
+                <header class="favorites-header">
+
+                    <h2>MEUS FAVORITOS</h2>
+
+                    <span id="favorites-count">0 POKÉMON</span>
+
+                </header>
+
+                <div id="favorites-list" class="favorites-list">
+
+                    <p id="favorites-empty">
+                        VOCÊ AINDA NÃO POSSUI FAVORITOS.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    <div id="pokemon-modal" class="pokemon-modal">
+
+    <div class="pokemon-modal-content">
+
+        <button
+            type="button"
+            id="btn-close-modal"
+            class="modal-close"
+        >
+            ×
+        </button>
+
+        <header class="modal-header">
+            <span id="modal-pokemon-number"></span>
+            <h2 id="modal-pokemon-name"></h2>
+        </header>
+
+        <div class="modal-pokemon-image">
+            <img id="modal-pokemon-image" src="" alt="">
+        </div>
+
+        <div id="modal-pokemon-types" class="modal-pokemon-types"></div>
+
+        <section class="modal-biography">
+            <h3>POKÉMON INFO</h3>
+            <p id="modal-pokemon-biography"></p>
+        </section>
+
+        <section class="modal-details">
+            <h3>INFORMAÇÕES GERAIS</h3>
+
+            <div class="modal-info-grid">
+                <div>
+                    <span>ALTURA</span>
+                    <strong id="modal-pokemon-height"></strong>
+                </div>
+
+                <div>
+                    <span>PESO</span>
+                    <strong id="modal-pokemon-weight"></strong>
+                </div>
+            </div>
+
+            <h3>HABILIDADES</h3>
+            <ul id="modal-pokemon-abilities"></ul>
+        </section>
+
+        <button
+            type="button"
+            id="btn-remove-favorite"
+            class="modal-remove-favorite"
+        >
+            REMOVER DOS FAVORITOS
+        </button>
+
+        <button type="button" id="btn-view-in-pokedex" class="modal-view-pokedex">
+        VER NA POKÉDEX
+        </button>
+        
+    </div>
+
+</div>
+
+    </section>
+
+    <section id="screen-register" class="screen">
+
+    <div class="login-card">
+
+        <h1 class="login-title">CRIAR CONTA</h1>
+
+        <form id="register-form" class="login-form">
+
+            <input
+                type="text"
+                id="register-user"
+                class="login-input"
+                placeholder="nome de usuário"
+                required
+            >
+
+            <input
+                type="email"
+                id="register-email"
+                class="login-input"
+                placeholder="e-mail"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-pass"
+                class="login-input"
+                placeholder="senha"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-confirm-pass"
+                class="login-input"
+                placeholder="confirmar senha"
+                required
+            >
+
+            <button type="submit" class="login-submit-btn">
+                CADASTRAR
+            </button>
+
+            <button type="button" id="btn-back-login" class="link-btn">
+                VOLTAR AO LOGIN
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+    <script type="module" src="./scripts/main.js"></script>
+
+</body>
+
+</html>
