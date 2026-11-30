@@ -241,11 +241,9 @@ async function openFavoriteDetails(event) {
     if (!pokemon) return;
 
     try {
-        const biography = await getPokemonBiography(pokemon.id);
-
-        renderPokemonModal(pokemon, biography);
+        renderPokemonModal(pokemon);
         state.currentModalPokemon = pokemon;
-
+        
     } catch (error) {
         console.error('Erro ao carregar biografia:', error);
         alert('Não foi possível carregar os detalhes do Pokémon.');

@@ -58,7 +58,6 @@ export const elementsModal = {
     elName: document.getElementById('modal-pokemon-name'),
     elImage: document.getElementById('modal-pokemon-image'),
     elTypes: document.getElementById('modal-pokemon-types'),
-    elBiography: document.getElementById('modal-pokemon-biography'),
     elHeight: document.getElementById('modal-pokemon-height'),
     elWeight: document.getElementById('modal-pokemon-weight'),
     elAbilities: document.getElementById('modal-pokemon-abilities'),
